@@ -73,6 +73,21 @@ footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-al
 
 <section id="s2" class="card" hidden>
 <h2 style="font-size:28px" id="s2title">Scan the space</h2>
+<div id="gutterBox" hidden style="border:1px solid #e5ddcc;border-radius:4px;padding:20px;margin:16px 0;background:#faf7f0">
+<h3 style="font-size:24px">Gutters: preliminary estimate</h3>
+<div class="grid">
+<label>Total gutter length (linear feet)<input id="gLen" type="number" min="10" step="5" placeholder="e.g. 140"></label>
+<label>Height of the house<select id="gStory"><option value="1">One story</option><option value="2">Two stories</option></select></label>
+<label>Gutter size<select id="gSize"><option>5-inch (standard)</option><option>6-inch (oversized)</option><option>Not sure</option></select></label>
+</div>
+<p class="note">Not sure of the length? Add up the length of each roof edge that needs a gutter. Most homes are close to their outside perimeter.</p>
+<div class="row" style="margin-top:12px"><button class="btn" type="button" id="gCalc">See my preliminary estimate</button></div>
+<div id="gResult" hidden style="margin-top:16px">
+<div class="price" id="gPrice" style="font-size:40px"></div>
+<p class="note" id="gNote"></p>
+<p class="note"><strong>This is a preliminary estimate only.</strong> Our estimator will come out, measure your gutters properly and give you a full written estimate.</p>
+</div>
+</div>
 <ol>
 <li id="scanIndoor">Download the free <strong>magicplan</strong> app (<a href="https://apps.apple.com/app/magicplan/id427424432" target="_blank" rel="noopener">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.sensopia.magicplan" target="_blank" rel="noopener">Android</a>) and scan the room. It measures walls, floors and openings for us.</li>
 <li id="scanOutdoor" hidden>Walk around the outside and take photos of every side of the area, plus close-ups of any damage. A short video works too.</li>
@@ -110,11 +125,14 @@ document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('cli
   document.querySelectorAll('.choice').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
   state.project=b.dataset.p;var out=outdoor.indexOf(state.project)>-1;
   document.getElementById('s2title').textContent=state.project+': scan the space';
-  document.getElementById('scanIndoor').hidden=out;document.getElementById('scanOutdoor').hidden=!out;show(2);});});
+  document.getElementById('scanIndoor').hidden=out;document.getElementById('gutterBox').hidden=state.project!=='Gutters';document.getElementById('scanOutdoor').hidden=!out;show(2);});});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.back)})});
+document.getElementById('gCalc').addEventListener('click',function(){var L=+document.getElementById('gLen').value||0;if(L<10){alert('Please enter the total gutter length in feet.');return;}
+  var st=document.getElementById('gStory').value,rate=st==='2'?15:12,total=L*rate;state.gutter={len:L,story:st,size:document.getElementById('gSize').value,rate:rate,total:total};
+  document.getElementById('gPrice').textContent='$'+total.toLocaleString();document.getElementById('gNote').textContent=L+' linear feet at $'+rate+' per foot ('+(st==='2'?'two-story':'one-story')+' home), '+state.gutter.size+'.';document.getElementById('gResult').hidden=false;});
 document.getElementById('toSend').addEventListener('click',function(){show(3)});
 document.getElementById('sendForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,v=function(n){return f.elements[n].value||''};
-  var body='Scan-to-quote request\n\nProject: '+state.project+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nZIP: '+v('zip')+'\n\n'+v('details')+'\n\n(Scan and photos coming by text or email.)';
+  var body='Scan-to-quote request\n\nProject: '+state.project+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nZIP: '+v('zip')+(state.gutter&&state.project==='Gutters'?'\nPreliminary gutter estimate: $'+state.gutter.total+' ('+state.gutter.len+' ft, '+(state.gutter.story==='2'?'two-story':'one-story')+', '+state.gutter.size+')':'')+'\n\n'+v('details')+'\n\n(Scan and photos coming by text or email.)';
   window.location.href='mailto:info@amriky.net?subject='+encodeURIComponent('Scan-to-quote: '+state.project)+'&body='+encodeURIComponent(body);
   f.hidden=true;document.getElementById('done').hidden=false;});
 </script>
