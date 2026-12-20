@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan-to-Quote | Amriky Remodeling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Get an instant estimate for your kitchen, bathroom, basement or roof from Amriky Remodeling, then send us your room scan for a firm quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:#141414;background:#f5f1e8}
+a{color:#7d6236}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+header{background:#0f0f0f;color:#fff}
+.bar{max-width:1000px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:6px;color:#fff;text-decoration:none}
+.logo span{color:#c9a96e;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:5px;font-weight:500}
+main{max-width:1000px;margin:0 auto;padding:56px 24px 88px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:3px;color:#7d6236}
+.card{background:#fff;border:1px solid #e5ddcc;border-radius:4px;padding:32px;margin-top:24px}
+.steps{display:flex;gap:8px;margin:24px 0 0;flex-wrap:wrap}
+.steps div{flex:1 1 120px;font-size:13px;font-weight:600;letter-spacing:1px;padding:10px 12px;border-bottom:3px solid #e5ddcc;color:#8f897d}
+.steps div.on{border-color:#c9a96e;color:#141414}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.choice{border:1px solid #cfc6b4;border-radius:4px;padding:20px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.choice:hover,.choice.sel{border-color:#c9a96e;box-shadow:0 0 0 2px #c9a96e inset}
+.choice strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;margin-bottom:6px}
+.choice small{color:#5e5a52;font-size:14px;line-height:1.5}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #cfc6b4;border-radius:2px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.btn{display:inline-block;background:#c9a96e;color:#0f0f0f;border:0;border-radius:2px;padding:16px 28px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid #cfc6b4}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.price{font-family:'Cormorant Garamond',Georgia,serif;font-size:48px;font-weight:600;margin:8px 0}
+.note{font-size:14px;color:#5e5a52;line-height:1.6}
+.dark{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+.dark .note{color:#c8c1b2}
+ol{line-height:1.9;padding-left:20px;margin:12px 0 0}
+[hidden]{display:none!important}
+footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html">AMRIKY<span> REMODELING</span></a><a href="tel:+17342509053" style="color:#e8e2d4;text-decoration:none;font-size:15px">(734) 250-9053</a></div></header>
+<main>
+<div class="eyebrow">SCAN-TO-QUOTE</div>
+<h1 style="font-size:44px;line-height:1.1;margin-top:8px">Your estimate in about two minutes.</h1>
+<p class="note" style="font-size:17px;margin:12px 0 0">Answer a few questions for an instant price range. Then send us your room scan or photos for a firm written quote, with no visit needed.</p>
+
+<div class="steps"><div id="t1" class="on">1. PROJECT</div><div id="t2">2. DETAILS</div><div id="t3">3. ESTIMATE</div><div id="t4">4. SEND YOUR SCAN</div></div>
+
+<section id="s1" class="card">
+<h2 style="font-size:28px">What are we remodeling?</h2>
+<div class="choices">
+<button class="choice" data-p="kitchen"><strong>Kitchen</strong><small>Cabinets, counters, layout and full renovations</small></button>
+<button class="choice" data-p="bathroom"><strong>Bathroom</strong><small>Showers, tubs, tile and vanities</small></button>
+<button class="choice" data-p="basement"><strong>Basement</strong><small>Finish unused space into living area</small></button>
+<button class="choice" data-p="roof"><strong>Roof</strong><small>Full tear-off and new shingles</small></button>
+</div>
+</section>
+
+<section id="s2" class="card" hidden>
+<h2 style="font-size:28px" id="s2title">A few details</h2>
+<div class="grid">
+<label id="f-bath">Bathroom scope<select id="bathScope"><option value="shower">Shower only</option><option value="full" selected>Full bathroom</option></select></label>
+<label id="f-sqft">Area to finish (square feet)<input id="sqft" type="number" min="100" step="50" placeholder="e.g. 800"></label>
+<label id="f-roof">Home size (square feet, main floor)<input id="homeSqft" type="number" min="400" step="50" placeholder="e.g. 1,200"></label>
+<label id="f-deck">Roof decking<select id="deck"><option value="no">Keep existing decking if sound</option><option value="yes">Replace decking (sheathing)</option></select></label>
+<label id="f-finish">Finish level<select id="finish"><option value="standard">Standard</option><option value="upgraded" selected>Upgraded</option><option value="premium">Premium</option></select></label>
+<label>ZIP code<input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 48187"></label>
+</div>
+<div class="row"><button class="btn" id="toEstimate">See my estimate</button><button class="btn ghost" data-back="1">Back</button></div>
+</section>
+
+<section id="s3" class="card dark" hidden>
+<div class="eyebrow" style="color:#c9a96e">YOUR ESTIMATE</div>
+<div class="price" id="price">$0</div>
+<p class="note" id="priceNote"></p>
+<p class="note">This is a starting range based on typical Southeast Michigan projects. Your firm quote comes after we review your scan or photos. Permits, cleanup and a licensed Michigan builder are included.</p>
+<div class="row"><button class="btn" id="toSend">Get my firm quote</button><button class="btn ghost" style="color:#fff;border-color:#5a5242" data-back="2">Change details</button></div>
+</section>
+
+<section id="s4" class="card" hidden>
+<h2 style="font-size:28px">Send us your scan for a firm quote</h2>
+<ol>
+<li>Download the free <strong>magicplan</strong> app (<a href="https://apps.apple.com/app/magicplan/id427424432" target="_blank" rel="noopener">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.sensopia.magicplan" target="_blank" rel="noopener">Android</a>) and scan the room. Or just take 4 to 6 photos from each corner.</li>
+<li>Fill in your contact info below and tap <strong>Send my request</strong>.</li>
+<li>Text the scan or photos to <a href="sms:+17342509053">(734) 250-9053</a> or email them to <a href="mailto:info@amriky.net">info@amriky.net</a>.</li>
+</ol>
+<form id="sendForm">
+<div class="grid">
+<label>Name<input name="name" required></label>
+<label>Phone<input name="phone" type="tel" required></label>
+<label>Email<input name="email" type="email"></label>
+<label>Best time to reach you<input name="time" placeholder="e.g. weekday evenings"></label>
+</div>
+<label style="margin-top:16px">Anything else we should know?<textarea name="details" rows="3"></textarea></label>
+<div class="row"><button class="btn" type="submit">Send my request</button><button class="btn ghost" type="button" data-back="3">Back</button></div>
+<p class="note">Prefer someone to come out? <a href="index.html#book">Book a free consultation</a> instead.</p>
+</form>
+<div id="done" hidden style="padding:24px 0">
+<h3 style="font-size:28px">Thank you, we've got your request.</h3>
+<p class="note">Now text your scan or photos to <a href="sms:+17342509053">(734) 250-9053</a> and we'll send your firm written quote, usually within one business day.</p>
+</div>
+</section>
+</main>
+<footer><strong style="color:#fff">Amriky Remodeling</strong> · Licensed residential builder · Michigan License #242201018</footer>
+<script>
+var state={project:null};
+var names={kitchen:'Kitchen remodel',bathroom:'Bathroom remodel',basement:'Basement finish',roof:'Roof replacement'};
+function show(n){for(var i=1;i<=4;i++){document.getElementById('s'+i).hidden=i!==n;document.getElementById('t'+i).className=i<=n?'on':'';}window.scrollTo({top:0,behavior:'smooth'});}
+function fmt(n){return '$'+(Math.round(n/100)*100).toLocaleString();}
+document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.choice').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  state.project=b.dataset.p;var p=state.project;
+  document.getElementById('s2title').textContent=names[p]+': a few details';
+  document.getElementById('f-bath').hidden=p!=='bathroom';
+  document.getElementById('f-sqft').hidden=p!=='basement';
+  document.getElementById('f-roof').hidden=p!=='roof';
+  document.getElementById('f-deck').hidden=p!=='roof';
+  document.getElementById('f-finish').hidden=p==='roof';
+  show(2);});});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.back)})});
+function estimate(){
+  var p=state.project,f=document.getElementById('finish').value,lo,hi,note;
+  if(p==='kitchen'){var k={standard:15000,upgraded:30000,premium:55000}[f];lo=k;hi=f==='premium'?k*1.5:k*1.25;note=names[p]+', '+f+' finishes.';}
+  else if(p==='bathroom'){var scope=document.getElementById('bathScope').value;
+    var b=scope==='shower'?{standard:7000,upgraded:9000,premium:12000}[f]:{standard:18000,upgraded:22000,premium:30000}[f];
+    lo=b;hi=f==='premium'?b*1.5:b*1.25;note=(scope==='shower'?'Shower-only remodel':'Full bathroom remodel')+', '+f+' finishes.';}
+  else if(p==='basement'){var s=+document.getElementById('sqft').value||0;if(s<100){alert('Please enter the area to finish in square feet.');return null;}
+    var r={standard:35,upgraded:50,premium:65}[f];lo=s*r;hi=s*r*1.2;note=s.toLocaleString()+' sq ft basement, '+f+' finishes.';}
+  else{var h=+document.getElementById('homeSqft').value||0;if(h<400){alert('Please enter your home size in square feet.');return null;}
+    var squares=Math.ceil(h*1.2/100),rate=document.getElementById('deck').value==='yes'?700:500;lo=squares*rate;hi=lo*1.15;
+    note='About '+squares+' squares of roof (estimated from home size), '+(rate===700?'with new decking':'existing decking')+'.';}
+  return {lo:lo,hi:hi,note:note};}
+document.getElementById('toEstimate').addEventListener('click',function(){var e=estimate();if(!e)return;state.est=e;
+  document.getElementById('price').textContent=fmt(e.lo)+' to '+fmt(e.hi);document.getElementById('priceNote').textContent=e.note;show(3);});
+document.getElementById('toSend').addEventListener('click',function(){show(4)});
+document.getElementById('sendForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,v=function(n){return f.elements[n].value||''};
+  var body='Scan-to-quote request\n\nProject: '+names[state.project]+'\nEstimate shown: '+fmt(state.est.lo)+' to '+fmt(state.est.hi)+'\nDetails: '+state.est.note+'\nZIP: '+document.getElementById('zip').value+
+    '\n\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nBest time: '+v('time')+'\n\n'+v('details')+'\n\n(Scan or photos coming by text or email.)';
+  window.location.href='mailto:info@amriky.net?subject='+encodeURIComponent('Scan-to-quote: '+names[state.project])+'&body='+encodeURIComponent(body);
+  f.hidden=true;document.getElementById('done').hidden=false;});
+</script>
+</body>
+</html>
