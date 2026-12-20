@@ -149,7 +149,7 @@ document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('cli
   document.getElementById('s2title').textContent=state.project+(state.project==='Landscaping'?': send us your photos':': ballpark price and scan');
   document.getElementById('scanIndoor').hidden=out;var pr=priced.indexOf(state.project)>-1;document.getElementById('estBox').hidden=!pr;document.getElementById('estResult').hidden=true;state.est=null;document.getElementById('estTitle').textContent=state.project+': preliminary estimate';document.querySelectorAll('#estBox [data-f]').forEach(function(l){l.hidden=l.dataset.f.split('|').indexOf(state.project)<0;});document.getElementById('scanOutdoor').hidden=!out;show(2);});});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.back)})});
-var priced=['Kitchen','Bathroom','Basement','Roof','Siding','Gutters','Decks','Porches','Basement waterproofing','Foundation repair','Painting'];
+var priced=['Kitchen','Bathroom','Basement','Roof','Siding','Gutters','Decks','Porches','Basement waterproofing','Foundation repair','Painting','Flooring','Tile','Drywall'];
 function fmt(n){return '$'+(Math.round(n/100)*100).toLocaleString();}
 function num(id){return +document.getElementById(id).value||0;}
 document.getElementById('estCalc').addEventListener('click',function(){var p=state.project,t,note,plus='';

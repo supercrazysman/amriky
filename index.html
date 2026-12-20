@@ -296,14 +296,7 @@ input,select,textarea{font:inherit}
 <script>
 document.getElementById('book-form').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,v=function(n){return (f.elements[n]&&f.elements[n].value)||''};
-  var body='Name: '+v('name')+'
-Phone: '+v('phone')+'
-Email: '+v('email')+'
-Project: '+v('project')+'
-Preferred date: '+v('date')+'
-ZIP: '+v('zip')+'
-
-'+v('details');
+  var body='Name: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nProject: '+v('project')+'\nPreferred date: '+v('date')+'\nZIP: '+v('zip')+'\n\n'+v('details');
   window.location.href='mailto:info@amriky.net?subject='+encodeURIComponent('Consultation request: '+v('project'))+'&body='+encodeURIComponent(body);
   f.hidden=true;document.getElementById('thanks').hidden=false;
 });
