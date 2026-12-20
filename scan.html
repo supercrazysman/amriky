@@ -99,6 +99,7 @@ footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-al
 <label data-f="Flooring">Flooring type<select id="flType"><option value="vinyl">Luxury vinyl plank</option><option value="other">Hardwood, laminate, carpet or not sure</option></select></label>
 <label data-f="Tile">Floor tile area (square feet)<input id="tSqft" type="number" min="0" step="5" placeholder="e.g. 120"></label>
 <label data-f="Tile">Wall tile area (square feet, showers and backsplashes)<input id="twSqft" type="number" min="0" step="5" placeholder="e.g. 80"></label>
+<label data-f="Drywall">Drywall area (square feet of wall and ceiling)<input id="dwSqft" type="number" min="20" step="10" placeholder="e.g. 600"></label>
 <label data-f="Decks">Levels<select id="dLevels"><option value="45">One level</option><option value="65">Two levels</option></select></label>
 </div>
 <div class="row" style="margin-top:12px"><button class="btn" type="button" id="estCalc">See my preliminary estimate</button></div>
@@ -139,7 +140,7 @@ footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-al
 </main>
 <footer><strong style="color:#fff">Amriky Remodeling</strong> · Licensed residential builder · Michigan License #242201018</footer>
 <script>
-var state={project:null};var outdoor=['Roof','Siding','Gutters','Decks','Porches','Foundation repair','Painting','Flooring','Tile'];
+var state={project:null};var outdoor=['Roof','Siding','Gutters','Decks','Porches','Foundation repair','Painting','Flooring','Tile','Drywall'];
 function show(n){for(var i=1;i<=3;i++){document.getElementById('s'+i).hidden=i!==n;document.getElementById('t'+i).className=i<=n?'on':'';}window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.choice').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
@@ -164,6 +165,7 @@ document.getElementById('estCalc').addEventListener('click',function(){var p=sta
   else if(p==='Painting'){var n=Math.max(1,num('pRooms')),ra=num('pRoomSqft');if(ra<20){alert('Please enter the average room size.');return;}var tall=num('pHeight')===2,h=tall?16:8,wr=tall?3.5:2.5,cr=tall?6:4,wall=Math.round(4*Math.sqrt(ra)*h),what=document.getElementById('pWhat').value;t=0;var parts=[];if(what.indexOf('w')>-1){t+=n*wall*wr;parts.push('about '+(n*wall).toLocaleString()+' sq ft of walls at $'+wr.toFixed(2));}if(what.indexOf('c')>-1){t+=n*ra*cr;parts.push((n*ra).toLocaleString()+' sq ft of ceilings at $'+cr);}note=n+' room'+(n>1?'s':'')+(tall?' with two-story ceilings':'')+': '+parts.join(' and ')+' per sq ft. Wall area is estimated from room size with '+h+'-foot walls.';}
   else if(p==='Flooring'){var fa=num('flSqft');if(fa<20){alert('Please enter the floor area in square feet.');return;}if(document.getElementById('flType').value!=='vinyl'){alert('We price hardwood, laminate and carpet from your scan. Tap Back, then continue to send us your scan or photos.');return;}t=fa*5;plus='+';note=fa.toLocaleString()+' sq ft of luxury vinyl plank, starting at $5 per sq ft. The final price depends on the vinyl you choose.';}
   else if(p==='Tile'){var ta=num('tSqft'),tw=num('twSqft');if(ta+tw<10){alert('Please enter the floor or wall tile area in square feet.');return;}t=ta*10+tw*15;plus='+';var tp=[];if(ta)tp.push(ta.toLocaleString()+' sq ft of floor tile from $10');if(tw)tp.push(tw.toLocaleString()+' sq ft of wall tile from $15');note=tp.join(' and ')+' per sq ft. The final price depends on the tile you choose.';}
+  else if(p==='Drywall'){var dw=num('dwSqft');if(dw<20){alert('Please enter the drywall area in square feet.');return;}t=dw*2.5;note=dw.toLocaleString()+' sq ft of drywall at $2.50 per sq ft.';}
   state.est={total:t,text:fmt(t)+plus,note:note};
   document.getElementById('estPrice').textContent=state.est.text;document.getElementById('estNote').textContent=note;document.getElementById('estResult').hidden=false;});
 document.getElementById('toSend').addEventListener('click',function(){show(3)});
