@@ -89,6 +89,7 @@ footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-al
 <label data-f="Decks">Deck size (square feet)<input id="dSqft" type="number" min="40" step="10" placeholder="e.g. 300"></label>
 <label data-f="Porches">Porch size (square feet)<input id="pSqft" type="number" min="10" step="5" placeholder="e.g. 80"></label>
 <label data-f="Porches">Number of porches<input id="pCount" type="number" min="1" step="1" value="1"></label>
+<label data-f="Basement waterproofing">Area to waterproof (square feet)<input id="wSqft" type="number" min="50" step="10" placeholder="e.g. 900"></label>
 <label data-f="Decks">Levels<select id="dLevels"><option value="45">One level</option><option value="65">Two levels</option></select></label>
 </div>
 <div class="row" style="margin-top:12px"><button class="btn" type="button" id="estCalc">See my preliminary estimate</button></div>
@@ -137,7 +138,7 @@ document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('cli
   document.getElementById('s2title').textContent=state.project+': ballpark price and scan';
   document.getElementById('scanIndoor').hidden=out;var pr=priced.indexOf(state.project)>-1;document.getElementById('estBox').hidden=!pr;document.getElementById('estResult').hidden=true;state.est=null;document.getElementById('estTitle').textContent=state.project+': preliminary estimate';document.querySelectorAll('#estBox [data-f]').forEach(function(l){l.hidden=l.dataset.f.split(' ').indexOf(state.project)<0;});document.getElementById('scanOutdoor').hidden=!out;show(2);});});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.back)})});
-var priced=['Kitchen','Bathroom','Basement','Roof','Siding','Gutters','Decks','Porches'];
+var priced=['Kitchen','Bathroom','Basement','Roof','Siding','Gutters','Decks','Porches','Basement waterproofing'];
 function fmt(n){return '$'+(Math.round(n/100)*100).toLocaleString();}
 function num(id){return +document.getElementById(id).value||0;}
 document.getElementById('estCalc').addEventListener('click',function(){var p=state.project,t,note,plus='';
@@ -149,6 +150,7 @@ document.getElementById('estCalc').addEventListener('click',function(){var p=sta
   else if(p==='Gutters'){var L=num('gLen');if(L<10){alert('Please enter the total gutter length in feet.');return;}var r=num('stories')===2?15:12;t=L*r;note=L+' linear feet at $'+r+' per foot ('+(r===15?'two-story':'one-story')+'), '+document.getElementById('gSize').value+'.';}
   else if(p==='Decks'){var d=num('dSqft');if(d<40){alert('Please enter the deck size in square feet.');return;}t=d*num('dLevels');note=d+' sq ft at $'+num('dLevels')+' per sq ft.';}
   else if(p==='Porches'){var ps=num('pSqft'),pc=Math.max(1,num('pCount'));if(ps<10){alert('Please enter the porch size in square feet.');return;}var each=Math.max(2500,ps*15);t=each*pc;note=pc+' concrete porch'+(pc>1?'es':'')+', '+ps+' sq ft each at $15 per sq ft ($2,500 minimum per porch).';}
+  else if(p==='Basement waterproofing'){var w=num('wSqft');if(w<50){alert('Please enter the area to waterproof in square feet.');return;}t=w*30;note=w.toLocaleString()+' sq ft at $30 per sq ft.';}
   state.est={total:t,text:fmt(t)+plus,note:note};
   document.getElementById('estPrice').textContent=state.est.text;document.getElementById('estNote').textContent=note;document.getElementById('estResult').hidden=false;});
 document.getElementById('toSend').addEventListener('click',function(){show(3)});
