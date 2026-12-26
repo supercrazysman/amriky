@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request a Free Quote | Amriky Remodeling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Request a free remodeling quote from Amriky Remodeling, a licensed Michigan residential builder serving Southeast Michigan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:#141414;background:#f5f1e8}
+a{color:#7d6236}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+header{background:#0f0f0f;color:#fff}
+.bar{max-width:1000px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:6px;color:#fff;text-decoration:none}
+.logo span{color:#c9a96e;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:5px;font-weight:500}
+main{max-width:1000px;margin:0 auto;padding:56px 24px 88px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:3px;color:#7d6236}
+.card{background:#fff;border:1px solid #e5ddcc;border-radius:4px;padding:32px;margin-top:24px}
+.steps{display:flex;gap:8px;margin:24px 0 0;flex-wrap:wrap}
+.steps div{flex:1 1 120px;font-size:13px;font-weight:600;letter-spacing:1px;padding:10px 12px;border-bottom:3px solid #e5ddcc;color:#8f897d}
+.steps div.on{border-color:#c9a96e;color:#141414}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.choice{border:1px solid #cfc6b4;border-radius:4px;padding:20px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.choice:hover,.choice.sel{border-color:#c9a96e;box-shadow:0 0 0 2px #c9a96e inset}
+.choice strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;margin-bottom:6px}
+.choice small{color:#5e5a52;font-size:14px;line-height:1.5}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #cfc6b4;border-radius:2px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.btn{display:inline-block;background:#c9a96e;color:#0f0f0f;border:0;border-radius:2px;padding:16px 28px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid #cfc6b4}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.price{font-family:'Cormorant Garamond',Georgia,serif;font-size:48px;font-weight:600;margin:8px 0}
+.note{font-size:14px;color:#5e5a52;line-height:1.6}
+.dark{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+.dark .note{color:#c8c1b2}
+ol{line-height:1.9;padding-left:20px;margin:12px 0 0}
+[hidden]{display:none!important}
+footer{background:#0f0f0f;color:#8f897d;padding:32px 24px;font-size:14px;text-align:center}
+</style>
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/248428544.js"></script>
+
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html">AMRIKY<span> REMODELING</span></a><a href="tel:+17342509053" style="color:#e8e2d4;text-decoration:none;font-size:15px">(734) 250-9053</a></div></header>
+<main>
+<div class="eyebrow">FREE QUOTE</div>
+<h1 style="font-size:44px;line-height:1.1;margin-top:8px">Tell us about your project.</h1>
+<p class="note" style="font-size:17px;margin:12px 0 0">Takes about a minute. We reply within one business hour to set up a private consultation in your home.</p>
+<section id="formCard" class="card">
+<form id="quote" action="#" method="post" novalidate>
+<div class="grid">
+<label>First name<input name="firstname" autocomplete="given-name" required></label>
+<label>Last name<input name="lastname" autocomplete="family-name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Street address<input name="address" autocomplete="street-address"></label>
+<label>City<input name="city" autocomplete="address-level2" required></label>
+<label>Project<select name="project" required>
+<option value="">Choose one</option><option>Kitchen</option><option>Bathroom</option><option>Basement</option><option>Basement waterproofing</option><option>Roof</option><option>Siding</option><option>Gutters</option><option>Flooring</option><option>Tile</option><option>Painting</option><option>Drywall</option><option>Decks</option><option>Porches</option><option>Foundation repair</option><option>Other</option></select></label>
+<label>When do you want to start?<select name="timeline">
+<option value="">Choose one</option><option>As soon as possible</option><option>Within 3 months</option><option>3 to 6 months</option><option>Just planning</option></select></label>
+</div>
+<label style="margin-top:16px">Anything we should know?<textarea name="message" rows="4"></textarea></label>
+<label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;margin-top:16px"><input type="checkbox" name="homeowner" value="yes" style="margin-top:4px">I own the home</label>
+<p id="err" class="note" style="color:#a33" hidden>Please fill in your name, phone, email, city and project.</p>
+<div class="row"><button class="btn" type="submit">Request my free quote</button><a class="btn ghost" href="scan.html">Or scan my room</a></div>
+<p class="note" style="margin-top:16px">We only use your details to reply about your project. No spam, ever.</p>
+</form>
+</section>
+<section id="thanks" class="card dark" hidden>
+<h2 style="font-size:32px">Thank you. We have your request.</h2>
+<p class="note" style="font-size:17px;margin-top:12px">Our team will reach out within one business hour to set up your consultation. Need us sooner? Call or text <a href="tel:+17342509053" style="color:#c9a96e">(734) 250-9053</a>.</p>
+</section>
+</main>
+<footer><strong style="color:#fff">Amriky Remodeling</strong> · Licensed residential builder · Michigan License #242201018</footer>
+<script>
+document.getElementById('quote').addEventListener('submit',function(e){
+  var f=e.target,need=['firstname','lastname','phone','email','city','project'],ok=need.every(function(n){return f[n].value.trim()!==''});
+  if(!ok){e.preventDefault();document.getElementById('err').hidden=false;return;}
+  e.preventDefault();
+  setTimeout(function(){document.getElementById('formCard').hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo({top:0,behavior:'smooth'});},800);
+});
+</script>
+</body>
+</html>
